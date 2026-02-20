@@ -28,6 +28,8 @@ struct AppSettingsData: Codable {
     var playChainDebugging = false
     var maaTools = false
     var maaToolsPort = 1717
+    var maaToolsIPC = false
+    var maaToolsSocketName = "maa_ipc.sock"
     var inverseScreenValues = false
     var metalHUD = false {
         didSet {
@@ -77,6 +79,8 @@ struct AppSettingsData: Codable {
         playChainDebugging = try container.decodeIfPresent(Bool.self, forKey: .playChainDebugging) ?? false
         maaTools = try container.decodeIfPresent(Bool.self, forKey: .maaTools) ?? false
         maaToolsPort = try container.decodeIfPresent(Int.self, forKey: .maaToolsPort) ?? 1717
+        maaToolsIPC = try container.decodeIfPresent(Bool.self, forKey: .maaToolsIPC) ?? false
+        maaToolsSocketName = try container.decodeIfPresent(String.self, forKey: .maaToolsSocketName) ?? "maa_ipc.sock"
         inverseScreenValues = try container.decodeIfPresent(Bool.self, forKey: .inverseScreenValues) ?? false
         metalHUD = try container.decodeIfPresent(Bool.self, forKey: .metalHUD) ?? false
         windowFixMethod = try container.decodeIfPresent(Int.self, forKey: .windowFixMethod) ?? 0

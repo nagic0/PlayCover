@@ -572,6 +572,23 @@ struct BypassesView: View {
                     Spacer()
                 }
                 Spacer()
+                    .frame(height: 10)
+                HStack {
+                    Toggle("MaaTools (IPC)", isOn: $settings.settings.maaToolsIPC)
+                    Spacer()
+                }
+                .help("使用共享内存实现低延迟截图（推荐）。")
+                Spacer()
+                    .frame(height: 10)
+                HStack {
+                    Text("Socket Name:")
+                        .frame(width: 100, alignment: .leading)
+                    TextField("", text: $settings.settings.maaToolsSocketName)
+                        .textFieldStyle(.roundedBorder)
+                    Spacer()
+                }
+                .disabled(!settings.settings.maaToolsIPC)
+                Spacer()
                     .frame(height: 20)
                 HStack {
                     Toggle("settings.toggle.jbBypass", isOn: $settings.settings.bypass)
